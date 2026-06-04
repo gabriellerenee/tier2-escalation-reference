@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tier 2 → Z-Escalations · Quick Reference</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  :root{
+    --navy:#16243D; --deep:#0A4D68; --teal:#1C7293; --mint:#5AC4C9;
+    --ice:#DCEAF2; --paper:#F4F8FB; --ink:#1A2733; --mute:#5A6B7A;
+    --amber:#E08A1E; --red:#C0392B; --green:#1E8A5B; --line:#D5E2EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'IBM Plex Sans',sans-serif; color:var(--ink);
+    background:#e8eef3; padding:24px; line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:1000px; margin:0 auto; background:#fff;
+    box-shadow:0 8px 40px rgba(22,36,61,.18); border-radius:6px; overflow:hidden;
+  }
+
+  /* header */
+  header{
+    background:var(--navy); color:#fff; padding:22px 30px 20px;
+    display:flex; align-items:flex-end; justify-content:space-between; gap:20px;
+    border-left:7px solid var(--teal);
+  }
+  header .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:3px;
+    color:var(--mint); font-weight:600; text-transform:uppercase; margin-bottom:5px;}
+  header h1{font-family:'Archivo',sans-serif; font-weight:800; font-size:27px; letter-spacing:-.5px; line-height:1.05;}
+  header .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--navy);
+    background:var(--mint); padding:6px 12px; border-radius:4px; font-weight:600;
+    white-space:nowrap; text-align:center; line-height:1.3;
+  }
+
+  /* the golden rule strip */
+  .rule{
+    background:var(--paper); border-bottom:1px solid var(--line);
+    padding:13px 30px; display:flex; align-items:center; gap:14px;
+  }
+  .rule .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);flex-shrink:0;}
+  .rule p{font-size:13.5px;}
+  .rule strong{color:var(--deep); font-weight:700;}
+
+  main{padding:24px 30px 28px;}
+
+  .secthead{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:2.5px;
+    text-transform:uppercase; color:var(--teal); font-weight:600;
+    margin:0 0 12px; display:flex; align-items:center; gap:9px;
+  }
+  .secthead::after{content:''; flex:1; height:1px; background:var(--line);}
+  .secthead.mt{margin-top:26px;}
+
+  /* product grid */
+  .products{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .pcard{border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  .pcard h3{
+    font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#fff;
+    padding:9px 14px;
+  }
+  .pcard.classic h3{background:var(--deep);}
+  .pcard.simplifi h3{background:var(--teal);}
+  .pcard ul{list-style:none; padding:8px 14px 11px;}
+  .pcard li{
+    font-size:12.5px; padding:4px 0 4px 16px; position:relative; color:var(--ink);
+    border-bottom:1px dotted var(--line);
+  }
+  .pcard li:last-child{border-bottom:none;}
+  .pcard li::before{content:''; position:absolute; left:2px; top:10px; width:6px;height:6px;
+    border-radius:50%; background:var(--mint);}
+  .pcard li .os{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--mute); display:block; margin-top:1px;}
+
+  /* note anatomy */
+  .anatomy{display:grid; grid-template-columns:1fr auto 1.05fr; gap:0; align-items:stretch;}
+  .fills, .note{border:1px solid var(--line); border-radius:6px; padding:14px 16px;}
+  .fills{background:var(--paper);}
+  .fills .lbl, .note .lbl{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1.5px;
+    color:var(--mute); font-weight:600; text-transform:uppercase; margin-bottom:10px;}
+  .field{background:#fff; border:1px solid var(--line); border-left:3px solid var(--teal);
+    border-radius:3px; padding:7px 10px; margin-bottom:7px;}
+  .field b{font-family:'Archivo',sans-serif; font-size:12.5px; color:var(--navy); display:block;}
+  .field span{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--mute);}
+  .arrowcol{display:flex; align-items:center; justify-content:center; padding:0 14px; color:var(--teal); font-size:24px; font-weight:700;}
+  .note{background:var(--navy); color:#fff; border:none;}
+  .note .lbl{color:var(--mint);}
+  .note .nrow{display:flex; justify-content:space-between; align-items:baseline; padding:4.5px 0; border-bottom:1px solid rgba(255,255,255,.12); font-size:12px;}
+  .note .nrow:last-child{border-bottom:none;}
+  .note .nrow b{font-weight:600; color:var(--ice);}
+  .note .nrow .src{font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-style:italic;}
+  .note .src.you{color:var(--mint);}
+  .note .src.auto{color:var(--teal);}
+
+  /* branch reference table */
+  .btable{width:100%; border-collapse:collapse; font-size:12px;}
+  .btable th{font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--mute); text-align:left; padding:6px 10px; border-bottom:2px solid var(--line); font-weight:600;}
+  .btable td{padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  .btable tr:last-child td{border-bottom:none;}
+  .btable .branch{font-family:'Archivo',sans-serif; font-weight:700; color:var(--navy); font-size:12.5px; white-space:nowrap;}
+  .pill{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:9px; padding:2px 6px; border-radius:3px; font-weight:500; margin:1px 2px 1px 0;}
+  .pill.os{background:var(--ice); color:var(--deep);}
+  .pill.txt{background:#FBEEDD; color:#9C5E12;}
+  .pill.auto{background:#E5F2EC; color:var(--green);}
+
+  /* do dont */
+  .dd{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ddcard{border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  .ddcard h4{font-family:'Archivo',sans-serif; font-weight:700; font-size:13px; color:#fff; padding:7px 14px; display:flex; align-items:center; gap:7px;}
+  .ddcard.do h4{background:var(--green);}
+  .ddcard.dont h4{background:var(--red);}
+  .ddcard ul{list-style:none; padding:10px 14px 12px;}
+  .ddcard li{font-size:12px; padding:4px 0 4px 18px; position:relative; color:var(--ink); line-height:1.4;}
+  .ddcard li::before{position:absolute; left:0; top:3px; font-weight:700; font-size:12px;}
+  .ddcard.do li::before{content:'✓'; color:var(--green);}
+  .ddcard.dont li::before{content:'✕'; color:var(--red);}
+
+  footer{padding:14px 30px 20px; border-top:1px solid var(--line); background:var(--paper);
+    font-size:11px; color:var(--mute); display:flex; justify-content:space-between; align-items:center; gap:12px;}
+  footer .kicker{font-family:'IBM Plex Mono',monospace; letter-spacing:1px; color:var(--teal);}
+
+  @media print{
+    body{background:#fff; padding:0;}
+    .sheet{box-shadow:none; border-radius:0; max-width:100%;}
+    @page{margin:10mm;}
+  }
+  @media(max-width:760px){
+    .products,.dd{grid-template-columns:1fr;}
+    .anatomy{grid-template-columns:1fr;}
+    .arrowcol{transform:rotate(90deg); padding:8px 0;}
+    header{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div>
+      <div class="eyebrow">Tier 2 Quick Reference</div>
+      <h1>The Escalation Flow to Z-Escalations</h1>
+    </div>
+    <div class="tag">Quicken Classic<br>+ Simplifi</div>
+  </header>
+
+  <div class="rule">
+    <span class="dot"></span>
+    <p><strong>What you fill becomes the handoff note.</strong> Z-Escalations reads it before touching the ticket — they act on what you captured, not what you meant. A blank field is a blind start.</p>
+  </div>
+
+  <main>
+    <div class="secthead">Step 1 · Product, then reason</div>
+    <div class="products">
+      <div class="pcard classic">
+        <h3>Quicken Classic</h3>
+        <ul>
+          <li>Bank connection error <span class="os">asks OS: Windows / Mac</span></li>
+          <li>Crashing / unable to open file <span class="os">asks OS: Windows desktop / Mac desktop</span></li>
+          <li>Product issue / bug <span class="os">asks OS: Mac · Win · Mobile · Web app</span></li>
+          <li>CTP follow up <span class="os">CTP # (or N/A) + details</span></li>
+          <li>Callback <span class="os">paste callback details</span></li>
+        </ul>
+      </div>
+      <div class="pcard simplifi">
+        <h3>Quicken Simplifi</h3>
+        <ul>
+          <li>Delete a dataset</li>
+          <li>Bank connection error <span class="os">asks OS: Windows / Mac</span></li>
+          <li>Product issue / bug <span class="os">asks OS: Web on Mac · Web on Win · Mobile</span></li>
+          <li>CTP follow up <span class="os">CTP # (or N/A) + details</span></li>
+          <li>Callback <span class="os">paste callback details</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="secthead mt">Step 2 · Your inputs build the note</div>
+    <div class="anatomy">
+      <div class="fills">
+        <div class="lbl">You fill — Bank connection</div>
+        <div class="field"><b>Operating system</b><span>button → Windows or Mac</span></div>
+        <div class="field"><b>Error code</b><span>text → the code shown</span></div>
+        <div class="field"><b>Bank</b><span>text → institution name</span></div>
+      </div>
+      <div class="arrowcol">→</div>
+      <div class="note">
+        <div class="lbl">🏦 Z-Escalations handoff note</div>
+        <div class="nrow"><b>Agent Name</b><span class="src auto">auto-filled</span></div>
+        <div class="nrow"><b>Trendzact ticket</b><span class="src auto">auto-filled</span></div>
+        <div class="nrow"><b>Handle time</b><span class="src auto">auto-filled</span></div>
+        <div class="nrow"><b>Product</b><span class="src auto">auto-filled</span></div>
+        <div class="nrow"><b>Operating system</b><span class="src you">← your input</span></div>
+        <div class="nrow"><b>Error code</b><span class="src you">← your input</span></div>
+        <div class="nrow"><b>Bank</b><span class="src you">← your input</span></div>
+      </div>
+    </div>
+
+    <div class="secthead mt">What each branch captures</div>
+    <table class="btable">
+      <thead>
+        <tr><th style="width:24%">Branch</th><th style="width:34%">You provide</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="branch">Bank connection</td>
+          <td><span class="pill os">OS: Win / Mac</span><span class="pill txt">Error code</span><span class="pill txt">Bank</span></td>
+          <td>The only branch where error code + reproducible questions belong.</td>
+        </tr>
+        <tr>
+          <td class="branch">Crashing / open <span style="font-weight:400;color:var(--mute);font-size:10px;">(Classic)</span></td>
+          <td><span class="pill os">OS: Win / Mac desktop</span></td>
+          <td>Distinct from bug: "won't launch or load the file." High contact driver.</td>
+        </tr>
+        <tr>
+          <td class="branch">Product issue / bug</td>
+          <td><span class="pill os">OS (varies by product)</span><span class="pill txt">Troubleshooting</span></td>
+          <td>Paste steps already tried so Z-Esc doesn't repeat them. Classic OS ≠ Simplifi OS.</td>
+        </tr>
+        <tr>
+          <td class="branch">CTP follow up</td>
+          <td><span class="pill txt">CTP # or N/A</span><span class="pill txt">CTP details</span></td>
+          <td>Covers follow-up, new CTP, and AASR block. Type <b>N/A</b> if no number yet.</td>
+        </tr>
+        <tr>
+          <td class="branch">Callback</td>
+          <td><span class="pill txt">Callback details</span></td>
+          <td>Copy/paste the callback details (number + time recommended).</td>
+        </tr>
+        <tr>
+          <td class="branch">Delete a dataset <span style="font-weight:400;color:var(--mute);font-size:10px;">(Simplifi)</span></td>
+          <td><span class="pill auto">routes</span></td>
+          <td>Simplifi only — intake fields TBD.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="secthead mt">The habits that matter</div>
+    <div class="dd">
+      <div class="ddcard do">
+        <h4>Do</h4>
+        <ul>
+          <li>Match the branch to the real issue — crash vs. bug is a real split.</li>
+          <li>Fill OS, error code, and bank exactly as shown.</li>
+          <li>Type <b>N/A</b> when a CTP number doesn't exist yet.</li>
+          <li>Paste troubleshooting you've already done.</li>
+          <li>Glance at the note before you route.</li>
+        </ul>
+      </div>
+      <div class="ddcard dont">
+        <h4>Don't</h4>
+        <ul>
+          <li>Leave a field blank assuming Z-Esc will ask.</li>
+          <li>Force an issue into the wrong branch to move faster.</li>
+          <li>Skip the error code because it's "in the ticket somewhere."</li>
+          <li>Mix up the CTP number and the details boxes.</li>
+          <li>Route before the note reflects what happened.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Complete note in = fast resolution out.</span>
+    <span class="kicker">TIER 2 · Z-ESCALATIONS INTAKE</span>
+  </footer>
+</div>
+</body>
+</html>
